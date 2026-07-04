@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Retail Sales Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f7fb;
+            color: #223;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1f4e79, #2d7dd2);
+            color: white;
+            padding: 24px;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 24px auto;
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .card {
+            border: 1px solid #dce6f0;
+            border-radius: 10px;
+            padding: 16px;
+            background: #fbfdff;
+        }
+
+        h2,
+        h3 {
+            margin-top: 0;
+        }
+
+        ul {
+            padding-left: 18px;
+        }
+
+        code {
+            background: #eef4ff;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Online Retail Sales Management System</h1>
+        <p>Portfolio-ready SQL project with database schema, reports, and business logic.</p>
+    </header>
+    <main>
+        <h2>Project Summary</h2>
+        <p>This dashboard presents the SQL project overview, architecture, and key reporting areas for the online retail
+            sales database.</p>
+
+        <div class="grid">
+            <div class="card">
+                <h3>Purpose</h3>
+                <p>Demonstrate end-to-end SQL skills for portfolio and placement interviews.</p>
+            </div>
+            <div class="card">
+                <h3>Core Modules</h3>
+                <ul>
+                    <li>Customers</li>
+                    <li>Products & Inventory</li>
+                    <li>Orders & Payments</li>
+                    <li>Shipping & Returns</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>SQL Features</h3>
+                <ul>
+                    <li>CRUD operations</li>
+                    <li>Joins & subqueries</li>
+                    <li>Window functions</li>
+                    <li>Stored procedures</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Run Database</h3>
+                <p>Use host <code>localhost</code>, port <code>3307</code>, user <code>root</code>.</p>
+            </div>
+        </div>
+
+        <h2>Project Files</h2>
+        <ul>
+            <li><a href="Database/create_database.sql">create_database.sql</a></li>
+            <li><a href="Database/tables.sql">tables.sql</a></li>
+            <li><a href="Database/inserts.sql">inserts.sql</a></li>
+            <li><a href="Database/reports.sql">reports.sql</a></li>
+        </ul>
+    </main>
+</body>
+
+</html>

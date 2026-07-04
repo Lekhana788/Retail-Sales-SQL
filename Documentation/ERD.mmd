@@ -1,0 +1,119 @@
+erDiagram
+    CUSTOMERS ||--o{ ORDERS : places
+    CUSTOMERS ||--o{ REVIEWS : writes
+    CUSTOMERS ||--o{ RETURNS : requests
+    EMPLOYEES ||--o{ ORDERS : handles
+    EMPLOYEES ||--o{ SHIPPING : manages
+    CATEGORIES ||--o{ PRODUCTS : contains
+    SUPPLIERS ||--o{ PRODUCTS : supplies
+    PRODUCTS ||--o{ ORDER_DETAILS : includes
+    PRODUCTS ||--o{ INVENTORY : tracked_in
+    ORDERS ||--o{ ORDER_DETAILS : contains
+    ORDERS ||--|| PAYMENTS : has
+    ORDERS ||--|| SHIPPING : ships
+    ORDERS ||--o{ RETURNS : has
+
+    CUSTOMERS {
+        int customer_id PK
+        varchar full_name
+        varchar email
+        date birth_date
+        varchar phone
+        varchar address
+        timestamp created_at
+    }
+
+    EMPLOYEES {
+        int employee_id PK
+        varchar full_name
+        varchar role_title
+        varchar email
+        varchar phone
+        decimal salary
+        date hire_date
+    }
+
+    CATEGORIES {
+        int category_id PK
+        varchar category_name
+    }
+
+    SUPPLIERS {
+        int supplier_id PK
+        varchar supplier_name
+        varchar contact_person
+        varchar email
+        varchar phone
+    }
+
+    PRODUCTS {
+        int product_id PK
+        int category_id FK
+        int supplier_id FK
+        varchar product_name
+        decimal unit_price
+        varchar sku
+    }
+
+    INVENTORY {
+        int inventory_id PK
+        int product_id FK
+        int stock_quantity
+        int reorder_level
+    }
+
+    ORDERS {
+        int order_id PK
+        int customer_id FK
+        int employee_id FK
+        date order_date
+        varchar status
+        decimal total_amount
+    }
+
+    ORDER_DETAILS {
+        int order_detail_id PK
+        int order_id FK
+        int product_id FK
+        int quantity
+        decimal unit_price
+        decimal line_total
+    }
+
+    PAYMENTS {
+        int payment_id PK
+        int order_id FK
+        varchar payment_method
+        decimal amount
+        varchar status
+        date payment_date
+    }
+
+    SHIPPING {
+        int shipping_id PK
+        int order_id FK
+        int employee_id FK
+        varchar carrier
+        varchar tracking_number
+        varchar shipping_status
+        date shipped_date
+    }
+
+    REVIEWS {
+        int review_id PK
+        int customer_id FK
+        int product_id FK
+        int rating
+        text review_text
+        timestamp review_date
+    }
+
+    RETURNS {
+        int return_id PK
+        int order_id FK
+        int customer_id FK
+        int product_id FK
+        varchar return_reason
+        varchar status
+        date return_date
+    }
